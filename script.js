@@ -86,13 +86,16 @@ form.addEventListener("submit", (e) => {
     e.preventDefault();
     handleForm(e);
     form.reset();
-    console.log("submmitted");
 });
 
 function handleForm(e) {
     const formData = new FormData(form);
     const title = formData.get("title");
     const author = formData.get("author");
+
+    if (!title || !author)
+        return;
+
     addBookToLibrary(title, author);
     displayBooks();
 }
@@ -132,7 +135,7 @@ function deleteCard(card) {
     
     console.log(`clicked card is at postion ${pos}`);
     
-    mylibrary.splice(id, 1);
+    mylibrary.splice(pos, 1);
 }
 
 function getPosition(id) {
@@ -152,6 +155,7 @@ function testFunction() {
     addBookToLibrary("Red Rising", "Pierce Brown");
     addBookToLibrary("Alchemist", "Paulo Coelho");
     addBookToLibrary("Atomic Habits", "James Clear");
+    addBookToLibrary("Dark Matter", "Blake Crouch");
     addBookToLibrary("Devotion of Suspect X", "Keigo Higashino");
     displayBooks();
 }
