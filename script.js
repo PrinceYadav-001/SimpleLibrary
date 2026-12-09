@@ -150,7 +150,7 @@ function getPosition(id) {
 
 
 //Test Data
-function testFunction() {
+function addTestData() {
     addBookToLibrary("The Hobbit", "J.R.R. Tolkein");
     addBookToLibrary("Red Rising", "Pierce Brown");
     addBookToLibrary("Alchemist", "Paulo Coelho");
@@ -159,4 +159,4 @@ function testFunction() {
     addBookToLibrary("Devotion of Suspect X", "Keigo Higashino");
     displayBooks();
 }
-testFunction();
+addTestData();
