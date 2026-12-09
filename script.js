@@ -38,8 +38,21 @@ function createCardElement(title, author, id, read) {
     card.classList.add("card");
     card.setAttribute("data-id", id);
 
-    let cardText = `Name: ${title}\nAuthor: ${author}\nid: ${id}`;
-    card.innerText = cardText;
+    let titleDiv = document.createElement("div");
+    let authorDiv = document.createElement("div");
+    let idDiv = document.createElement("div");
+
+    titleDiv.classList.add("title");
+    authorDiv.classList.add("author");
+    idDiv.classList.add("id");
+
+    titleDiv.innerText = title;
+    authorDiv.innerText = author;
+    idDiv.innerText = id;
+
+    card.appendChild(titleDiv);
+    card.appendChild(authorDiv);
+    card.appendChild(idDiv);
 
     let delBtn = document.createElement("button");
     delBtn.classList.add("delete-button");
@@ -137,8 +150,9 @@ function getPosition(id) {
 function testFunction() {
     addBookToLibrary("The Hobbit", "J.R.R. Tolkein");
     addBookToLibrary("Red Rising", "Pierce Brown");
-    addBookToLibrary("Devotion of Suspect X", "Keigo Higashino");
     addBookToLibrary("Alchemist", "Paulo Coelho");
+    addBookToLibrary("Atomic Habits", "James Clear");
+    addBookToLibrary("Devotion of Suspect X", "Keigo Higashino");
     displayBooks();
 }
 testFunction();
