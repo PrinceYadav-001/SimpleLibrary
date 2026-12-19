@@ -2,16 +2,19 @@ let btnColor = "#409D69";
 
 const mylibrary = [];
 
-function Book(title, author, id) {
-    this.title = title;
-    this.author = author;
-    this.id = id;
-    this.read = false;
+class Book {
+    constructor(title, author, id) {
+        this.title = title;
+        this.author = author;
+        this.id = id;
+        this.read = false;
+    }
+
+    setRead = function(readStatus) {
+        this.read = readStatus;
+    }
 }
 
-Book.prototype.setRead = function(readStatus) {
-    this.read = readStatus;
-}
 
 function randomID() {
     return (crypto.randomUUID()).slice(0, 8);
