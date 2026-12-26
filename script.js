@@ -84,6 +84,17 @@ let submit_btn = document.querySelector("#submit-btn_form");
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
+
+    if (!checkTitleInput()) {
+        showTitleError();
+        return;
+    }
+
+    if (!checkAuthorInput()) {
+        showAuthorError();
+        return;
+    }
+
     handleForm(e);
     form.reset();
 });
@@ -160,3 +171,25 @@ function addTestData() {
     displayBooks();
 }
 addTestData();
+
+
+// form validation
+const titleInput = document.querySelector("#title_form");
+const authorInput = document.querySelector("#author_form");
+
+function checkTitleInput() {
+    return titleInput.value.trim().length != 0;
+}
+
+function checkAuthorInput() {
+    return authorInput.value.trim().length != 0;
+}
+
+
+function showTitleError() {
+    alert("Title can't be Empty");
+}
+
+function showAuthorError() {
+    alert("Author Name can't be Empty");
+}
